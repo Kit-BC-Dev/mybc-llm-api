@@ -10,6 +10,10 @@ app = FastAPI(
     debug=settings.DEBUG
 )
 
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],
@@ -19,7 +23,3 @@ app.add_middleware(
 )
 
 app.include_router(api_router, prefix="/api")
-
-@app.get("/health")
-async def health():
-    return {"status": "ok"}
